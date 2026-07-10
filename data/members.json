@@ -1,0 +1,16 @@
+[
+  {
+    "id": "c603e817-c161-4a3b-880a-549f88e091a2",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "555-1234",
+    "membership_type": "premium"
+  },
+  {
+    "id": "fba367d0-637b-467d-b508-31b22a8ebe15",
+    "name": "umer",
+    "email": "umer790@gmail.com",
+    "phone": "0378890923",
+    "membership_type": "premium"
+  }
+]

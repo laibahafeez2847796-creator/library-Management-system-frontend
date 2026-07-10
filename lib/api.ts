@@ -1,10 +1,14 @@
+import { getAuthHeader, clearAuth } from "./auth";
 import type {
   ApiError,
+  AuthResponse,
   Book,
   CreateBookInput,
   CreateMemberInput,
+  LoginInput,
   Member,
   SearchBooksParams,
+  SignupInput,
   UpdateBookInput,
   UpdateMemberInput,
 } from "./types";
@@ -12,22 +16,35 @@ import type {
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL ?? "/api/backend";
 
+const PUBLIC_PATHS = ["/signup", "/login"];
+
+function isPublicPath(path: string): boolean {
+  return PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}?`));
+}
+
 async function request<T>(
   path: string,
-  options?: RequestInit
+  options?: RequestInit & { skipAuth?: boolean }
 ): Promise<T> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    ...(options?.headers as Record<string, string>),
+  };
+
+  if (!options?.skipAuth && !isPublicPath(path)) {
+    const auth = getAuthHeader();
+    if (auth) headers.Authorization = auth;
+  }
+
   let res: Response;
   try {
     res = await fetch(`${API_BASE}${path}`, {
       ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...options?.headers,
-      },
+      headers,
     });
   } catch {
     throw new Error(
-      "Unable to connect to the server. Make sure the backend is running (uv run python run.py on port 9001)."
+      "Unable to connect to the server. Make sure the backend is running."
     );
   }
 
@@ -41,8 +58,16 @@ async function request<T>(
         message = body.detail.map((e) => e.msg).join(", ");
       }
     } catch {
-      // keep default message
+      if (res.status === 500) {
+        message = "Server error. Please try again later.";
+      }
     }
+
+    if (res.status === 401 && typeof window !== "undefined" && !isPublicPath(path)) {
+      clearAuth();
+      window.location.href = "/login";
+    }
+
     throw new Error(message);
   }
 
@@ -51,6 +76,24 @@ async function request<T>(
   }
 
   return res.json() as Promise<T>;
+}
+
+// Auth
+
+export function signup(data: SignupInput): Promise<AuthResponse> {
+  return request<AuthResponse>("/signup", {
+    method: "POST",
+    body: JSON.stringify(data),
+    skipAuth: true,
+  });
+}
+
+export function login(data: LoginInput): Promise<AuthResponse> {
+  return request<AuthResponse>("/login", {
+    method: "POST",
+    body: JSON.stringify(data),
+    skipAuth: true,
+  });
 }
 
 // Books

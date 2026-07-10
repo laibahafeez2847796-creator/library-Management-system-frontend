@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/lib/auth-context";
 
 interface NavItem {
   href: string;
@@ -35,7 +36,6 @@ const mainNav: NavItem[] = [
 const bottomNav: NavItem[] = [
   { href: "/settings", label: "Settings", emoji: "⚙️" },
   { href: "/profile", label: "Profile", emoji: "👤" },
-  { href: "/authentication", label: "Authentication", emoji: "🔐" },
 ];
 
 function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
@@ -61,6 +61,7 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { logout } = useAuth();
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 flex h-screen w-64 flex-col bg-sidebar shadow-[2px_0_12px_rgba(15,23,42,0.03)]">
@@ -83,9 +84,10 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="shrink-0 p-3">
+      <div className="shrink-0 space-y-1 p-3">
         <button
           type="button"
+          onClick={logout}
           className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-red-500 transition hover:bg-red-50"
         >
           <span className="text-base leading-none">🚪</span>

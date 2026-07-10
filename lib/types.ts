@@ -58,3 +58,25 @@ export interface SearchBooksParams {
 export interface ApiError {
   detail: string | { loc: string[]; msg: string; type: string }[];
 }
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface SignupInput {
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface LoginInput {
+  email: string;
+  password: string;
+}
+
+export interface AuthResponse {
+  message: string;
+  user: User;
+}

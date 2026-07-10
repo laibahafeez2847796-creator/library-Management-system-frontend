@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
-import { AppShell } from "@/components/layout/AppShell";
+import { ClientAppShell } from "@/components/layout/ClientAppShell";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,7 +34,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-slate-900">
-        <AppShell>{children}</AppShell>
+        <ClientAppShell>{children}</ClientAppShell>
       </body>
     </html>
   );

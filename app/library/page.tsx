@@ -22,6 +22,9 @@ export default function LibraryPage() {
           });
         }
       })
+      .catch(() => {
+        if (!cancelled) setStats({ books: 0, members: 0, borrowed: 0, categories: 0 });
+      })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, []);

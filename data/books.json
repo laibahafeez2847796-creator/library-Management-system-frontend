@@ -1,0 +1,98 @@
+[
+  {
+    "id": "0b124557-34b6-4686-88e4-fc87a45566ab",
+    "title": "The Great Gatsby (Updated)",
+    "author": "F. Scott Fitzgerald",
+    "category": "Fiction",
+    "isbn": "978-0743273565",
+    "status": "borrowed"
+  },
+  {
+    "id": "f736fa11-4f57-4402-889a-343ad90ff124",
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "category": "Fiction",
+    "isbn": "978-0061120084",
+    "status": "available"
+  },
+  {
+    "id": "79cbea07-4e25-4c94-8259-b2506d2daed4",
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "category": "History",
+    "isbn": "978-0062316097",
+    "status": "borrowed"
+  },
+  {
+    "id": "4f191d42-aa50-429d-ad50-478e6bfdac61",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Technology",
+    "isbn": "978-0132350884",
+    "status": "borrowed"
+  },
+  {
+    "id": "3c594b98-dbf5-4ecf-9147-fe29fd2ee1a9",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "category": "Self Help",
+    "isbn": "978-0735211292",
+    "status": "available"
+  },
+  {
+    "id": "827676d7-34b2-4cd1-9b2f-e5a47b838d1a",
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "category": "Fantasy",
+    "isbn": "978-0547928227",
+    "status": "available"
+  },
+  {
+    "id": "f6a1f8bc-0f08-4693-bd6c-56d742073476",
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "category": "Science",
+    "isbn": "978-0553380163",
+    "status": "borrowed"
+  },
+  {
+    "id": "abf3a237-3508-4f8a-9a1d-c6fb87cfb442",
+    "title": "The Da Vinci Code",
+    "author": "Dan Brown",
+    "category": "Mystery",
+    "isbn": "978-0307474278",
+    "status": "available"
+  },
+  {
+    "id": "080aaf1b-2d2b-4203-881e-0ee06b12636d",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Romance",
+    "isbn": "978-0141439518",
+    "status": "available"
+  },
+  {
+    "id": "0aa91345-77db-44e3-9c36-e7344c23ff38",
+    "title": "Educated",
+    "author": "Tara Westover",
+    "category": "Biography",
+    "isbn": "978-0399590504",
+    "status": "available"
+  },
+  {
+    "id": "7153369f-e0e6-4bc9-b0ee-458ddce98e27",
+    "title": "Introduction to Algorithms",
+    "author": "Thomas H. Cormen",
+    "category": "Technology",
+    "isbn": "978-0262046305",
+    "status": "borrowed"
+  },
+  {
+    "id": "44d57047-649b-4c1b-bac8-3ad488acdad6",
+    "title": "Love Books",
+    "author": "Umer",
+    "category": "Romance",
+    "isbn": "978-1524854321",
+    "status": "available"
+  }
+]

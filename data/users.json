@@ -1,0 +1,14 @@
+[
+  {
+    "id": "admin-default-001",
+    "name": "Admin",
+    "email": "admin@example.com",
+    "password": "admin123"
+  },
+  {
+    "id": "6460412e-0365-45be-ab29-591faeaa9cdd",
+    "name": "Test User",
+    "email": "test@example.com",
+    "password": "1234"
+  }
+]
